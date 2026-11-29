@@ -238,12 +238,3 @@ if __name__ == "__main__":
     else:
         data = fetch_and_save_data()
         send_daily_report(data)
-return {
-            "current": round(data["current"]["temperature_2m"]),
-            "status": describe_wmo(data["current"].get("weather_code", 0)),
-            "max": round(data["daily"]["temperature_2m_max"][0]),
-            "min": round(data["daily"]["temperature_2m_min"][0]),
-            "morning": f"{m_t}, {m_desc}", "day": f"{d_t}, {d_desc}", "evening": f"{e_t}, {e_desc}",
-            "hourly_temp": [round(t, 1) for t in data["hourly"]["temperature_2m"][:24]],
-            "hourly_precip": data["hourly"].get("precipitation_probability", [0]*24)[:24]
-        }
