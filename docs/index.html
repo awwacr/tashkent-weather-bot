@@ -3,39 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Сводка дня — Ташкент</title>
+  <title>Halo · Ташкент</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wine: #5B0F18;
-      --wine-bright: #8A1927;
-      --wine-deep: #36070D;
-      --cream: #F8F1E7;
-      --cream-muted: rgba(248, 241, 231, 0.64);
-      --cream-soft: rgba(248, 241, 231, 0.36);
-      --black: #0B0B0B;
-
-      --glass-bg: linear-gradient(
-        145deg,
-        rgba(248, 241, 231, 0.10) 0%,
-        rgba(91, 15, 24, 0.16) 52%,
-        rgba(11, 11, 11, 0.42) 100%
-      );
-      --glass-wine: linear-gradient(
-        145deg,
-        rgba(138, 25, 39, 0.42) 0%,
-        rgba(91, 15, 24, 0.36) 55%,
-        rgba(11, 11, 11, 0.48) 100%
-      );
-      --glass-border: rgba(248, 241, 231, 0.16);
-      --glass-highlight: rgba(248, 241, 231, 0.32);
-      --glass-shadow:
-        inset 0 1px 0.5px rgba(248, 241, 231, 0.28),
-        inset 0 -1px 1px rgba(91, 15, 24, 0.45),
-        0 18px 40px rgba(0, 0, 0, 0.55);
+      --g: #46e0a4;
+      --g-soft: rgba(70, 224, 164, 0.14);
+      --g-line: rgba(70, 224, 164, 0.34);
+      --red: #ff6b7a;
+      --txt: #f2f3f3;
+      --mut: rgba(242, 243, 243, 0.5);
+      --dim: rgba(242, 243, 243, 0.26);
+      --line: rgba(255, 255, 255, 0.075);
+      --bg: #070808;
+      --font: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
     }
 
     * {
@@ -47,1348 +31,1802 @@
 
     html, body {
       min-height: 100%;
-      background-color: var(--black);
-      color: var(--cream);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--font);
       font-variant-numeric: tabular-nums;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    /* ===== Живой Liquid-фон ===== */
-    .ambient-bg {
+    button {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* ===== Живой фон Halo ===== */
+    .mist-wrap {
       position: fixed;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, #1C0508 0%, var(--black) 70%);
+      overflow: hidden;
+      background: #070808;
     }
 
-    .orb {
+    .mist {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.78;
+      filter: blur(68px);
+      pointer-events: none;
       will-change: transform;
     }
 
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      top: -90px;
-      left: -80px;
-      background: radial-gradient(circle, var(--wine-bright) 0%, var(--wine) 45%, transparent 75%);
-      animation: float1 16s ease-in-out infinite alternate;
+    .mist-1 {
+      left: -140px;
+      top: -160px;
+      width: 460px;
+      height: 360px;
+      background: rgba(214, 255, 236, 0.13);
     }
 
-    .orb-2 {
-      width: 380px;
+    .mist-2 {
+      right: -150px;
+      bottom: -120px;
+      width: 440px;
       height: 380px;
-      bottom: -80px;
-      right: -110px;
-      background: radial-gradient(circle, var(--wine) 0%, var(--wine-deep) 55%, transparent 78%);
-      animation: float2 20s ease-in-out infinite alternate;
+      background: rgba(70, 224, 164, 0.11);
     }
 
-    .orb-3 {
-      width: 220px;
-      height: 220px;
-      top: 38%;
-      right: -40px;
-      background: radial-gradient(circle, rgba(248, 241, 231, 0.14) 0%, rgba(91, 15, 24, 0.25) 50%, transparent 75%);
-      animation: float3 18s ease-in-out infinite alternate;
-    }
-
-    /* Тончайшая текстура мрамора/бумаги */
-    .noise-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    @keyframes float1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(55px, 65px) scale(1.15); }
-    }
-    @keyframes float2 {
-      0% { transform: translate(0, 0) scale(1.05); }
-      100% { transform: translate(-60px, -50px) scale(0.95); }
-    }
-    @keyframes float3 {
-      0% { transform: translate(0, 0) scale(0.95); }
-      100% { transform: translate(-45px, 50px) scale(1.15); }
-    }
-
-    /* ===== Контейнер ===== */
-    .app {
+    /* ===== Основной контейнер ===== */
+    .wrap {
       position: relative;
       z-index: 2;
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    /* ===== Шапка ===== */
-    .top-bar {
+    /* ===== Шапка (Halo Top Bar) ===== */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      padding: 0 4px;
+      padding: 4px 2px;
     }
 
-    .brand-col {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .city-label {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--cream-muted);
+    .mark {
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .city-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cream);
-      box-shadow: 0 0 8px var(--cream);
-    }
-
-    .date-title {
-      font-size: 20px;
-      font-weight: 600;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 500;
       letter-spacing: -0.02em;
-      color: var(--cream);
     }
 
-    .time-pill {
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(248, 241, 231, 0.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(248, 241, 231, 0.16);
-      box-shadow: inset 0 1px 0.5px rgba(248, 241, 231, 0.25);
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wal {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--mut);
+      background: rgba(14, 16, 16, 0.72);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .wal i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--g);
+      box-shadow: 0 0 10px var(--g);
+    }
+
+    .ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 12px;
       font-weight: 500;
-      color: var(--cream);
+      color: var(--txt);
+      background: #161818;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    /* ===== Плавная навигация Halo (с белой скользящей капсулой) ===== */
+    .navs {
+      position: relative;
+      height: 42px;
+      border-radius: 21px;
+      background: rgba(14, 16, 16, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 0 0 1px var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 4px;
+    }
+
+    .navOn {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 17px;
+      background: #f2f3f3;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(242, 243, 243, 0.16);
+    }
+
+    .navs button {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mut);
+      transition: color 0.22s ease;
+    }
+
+    /* ===== Hero-блок (как TVL + 3 метрики в Halo) ===== */
+    .hero-head {
+      padding: 6px 4px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lbl {
+      font-size: 12px;
+      line-height: 15px;
+      color: var(--mut);
+    }
+
+    .tvl-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tvl-num {
+      font-size: 46px;
+      line-height: 50px;
+      font-weight: 400;
+      letter-spacing: -1.6px;
+    }
+
+    .pill {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--g);
+      background: rgba(70, 224, 164, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(70, 224, 164, 0.28);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hs b {
+      display: block;
+      font-weight: 500;
+      font-size: 17px;
+      line-height: 22px;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== Карточки Halo ===== */
+    .card {
+      position: relative;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #111213, #0c0d0d);
+      box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      padding: 20px;
+      will-change: transform, opacity, filter;
+    }
+
+    .card.hidden-tab {
+      display: none !important;
+    }
+
+    .card-head {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ct {
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .cs {
+      font-size: 13px;
+      line-height: 16px;
+      color: var(--mut);
+      margin-top: 4px;
+    }
+
+    /* Переключатель периодов (как 24H / 7D / 30D / 1Y) */
+    .per {
+      position: relative;
+      height: 32px;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px var(--line);
+      background: rgba(8, 9, 9, 0.6);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 3px;
+      width: 214px;
+      flex-shrink: 0;
+    }
+
+    .perOn {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 13px;
+      background: rgba(70, 224, 164, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(70, 224, 164, 0.42);
+      pointer-events: none;
+    }
+
+    .per button {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--mut);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    /* ===== Карточка А: График погоды ===== */
+    .chart-box {
+      position: relative;
+      margin-top: 14px;
+      width: 100%;
+      aspect-ratio: 440 / 190;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .call {
+      position: absolute;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       gap: 5px;
+      font-size: 11px;
+      white-space: nowrap;
+      background: rgba(14, 16, 16, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+      pointer-events: none;
+      transform: translate(-50%, -100%);
     }
 
-    /* ===== Стеклянные карточки ===== */
-    .glass {
-      position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      box-shadow: var(--glass-shadow);
+    .call b {
+      font-weight: 500;
+      color: var(--g);
+    }
+
+    .period-strip {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .period-mini {
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .period-mini-t {
+      font-size: 11px;
+      color: var(--mut);
+    }
+
+    .period-mini-v {
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 4px;
+      color: var(--txt);
+    }
+
+    .period-mini-d {
+      font-size: 11px;
+      color: var(--mut);
+      margin-top: 3px;
+      white-space: nowrap;
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+      text-overflow: ellipsis;
     }
 
-    .glass::before {
-      content: '';
+    /* ===== Карточка C: 3D Глобус + Воздух AQI ===== */
+    .globe-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 196px;
+      align-items: center;
+      min-height: 204px;
+      margin-top: 6px;
+    }
+
+    .aqi-big {
+      font-size: 46px;
+      line-height: 50px;
+      letter-spacing: -1.6px;
+      margin-top: 10px;
+    }
+
+    .aqi-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--g);
+    }
+
+    .up-bars {
+      margin-top: 22px;
+      display: flex;
+      gap: 5px;
+      align-items: flex-end;
+      height: 26px;
+    }
+
+    .up-bars i {
+      display: block;
+      width: 7px;
+      height: 22px;
+      border-radius: 4px;
+      transform-origin: bottom;
+    }
+
+    .globe-stage {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      justify-self: end;
+    }
+
+    .globe-cv {
+      position: absolute;
+      left: 13px;
+      top: 13px;
+      width: 170px;
+      height: 170px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .orbit-svg {
       position: absolute;
       inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(120% 80% at 15% 0%, rgba(248, 241, 231, 0.14) 0%, transparent 55%);
+      width: 196px;
+      height: 196px;
       pointer-events: none;
     }
 
-    .glass-wine {
-      background: var(--glass-wine);
-      border-color: rgba(248, 241, 231, 0.22);
+    .gn-call {
+      position: absolute;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      white-space: nowrap;
+      background: rgba(14, 16, 16, 0.88);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+      pointer-events: none;
+      transform: translate(-50%, -100%);
     }
 
-    .glass-clickable {
+    .gn-call b {
+      font-weight: 500;
+      color: var(--g);
+    }
+
+    /* ===== Карточка D: Светящиеся столбы (Liquidity Pillars) ===== */
+    .pillars-stage {
+      position: relative;
+      height: 205px;
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: end;
+      gap: 8px;
+      padding-bottom: 24px;
+    }
+
+    .pil-col {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
       cursor: pointer;
     }
 
-    .glass-clickable:active {
-      transform: scale(0.975);
+    .pil-val {
+      font-size: 11px;
+      color: var(--mut);
+      margin-bottom: 8px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
     }
 
-    /* ===== Вкладки (экраны) ===== */
-    .tab-view {
-      display: none;
-      animation: tabFade 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    .pil {
+      position: relative;
+      width: 34px;
+      max-width: 100%;
+      border-radius: 17px 17px 7px 7px;
+      background: linear-gradient(
+        180deg,
+        rgba(236, 255, 247, 0.92) 0%,
+        rgba(140, 240, 198, 0.44) 11%,
+        rgba(70, 224, 164, 0.13) 48%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transition: filter 0.2s ease;
     }
 
-    .tab-view.active {
-      display: flex;
-      flex-direction: column;
+    .pil::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: -15px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(180, 255, 222, 0.52), transparent);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .pil-lbl {
+      position: absolute;
+      bottom: -24px;
+      font-size: 11px;
+      color: var(--mut);
+      transition: color 0.2s ease;
+    }
+
+    .pil-col.hot .pil {
+      filter: brightness(1.55);
+    }
+
+    .pil-col.hot .pil-val,
+    .pil-col.hot .pil-lbl {
+      color: var(--txt);
+    }
+
+    /* ===== Карточка E: Круговой регулятор 72 риски (Конвертер ЦБ) ===== */
+    .dial-layout {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 186px 1fr;
+      align-items: center;
       gap: 14px;
     }
 
-    @keyframes tabFade {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .dial-stage {
+      position: relative;
+      width: 186px;
+      height: 186px;
     }
 
-    /* ===== ОБЗОР (Bento Grid) ===== */
-    .hero-weather {
-      padding: 22px;
+    .dial-svg {
+      width: 186px;
+      height: 186px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .dial-center {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .hero-temp {
-      font-size: 56px;
-      font-weight: 300;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--cream);
-    }
-
-    .hero-status {
-      margin-top: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--cream-muted);
-      text-transform: capitalize;
-    }
-
-    .hero-range {
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(11, 11, 11, 0.34);
-      border: 1px solid rgba(248, 241, 231, 0.12);
-      font-size: 12px;
-      color: var(--cream);
-    }
-
-    .hero-emoji-wrap {
-      width: 78px;
-      height: 78px;
-      border-radius: 24px;
-      background: radial-gradient(circle, rgba(248, 241, 231, 0.16) 0%, rgba(91, 15, 24, 0.25) 100%);
-      border: 1px solid rgba(248, 241, 231, 0.18);
-      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 1px rgba(248, 241, 231, 0.3);
+      gap: 2px;
     }
 
-    .bento-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .dial-val {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 500;
+      letter-spacing: -0.6px;
     }
 
-    .bento-card {
-      padding: 18px;
+    .dial-side {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 142px;
-    }
-
-    .card-eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cream-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .bento-value {
-      font-size: 26px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      margin: 10px 0 4px;
-      color: var(--cream);
-    }
-
-    .bento-sub {
-      font-size: 12px;
-      color: var(--cream-muted);
-      line-height: 1.35;
-    }
-
-    .mini-fact-card {
-      padding: 18px 20px;
-    }
-
-    .mini-fact-text {
-      margin-top: 10px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: rgba(248, 241, 231, 0.88);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .link-hint {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--cream-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* ===== ПОГОДА ===== */
-    .weather-big-card {
-      padding: 26px 22px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .weather-big-icon {
-      font-size: 56px;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 8px 24px rgba(91, 15, 24, 0.8));
-    }
-
-    .weather-big-temp {
-      font-size: 68px;
-      font-weight: 300;
-      letter-spacing: -0.05em;
-      line-height: 1;
-    }
-
-    .weather-big-status {
-      margin-top: 8px;
-      font-size: 16px;
-      color: var(--cream-muted);
-      text-transform: capitalize;
-    }
-
-    .minmax-pills {
-      margin-top: 16px;
-      display: flex;
-      gap: 10px;
-    }
-
-    .pill-chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(11, 11, 11, 0.36);
-      border: 1px solid rgba(248, 241, 231, 0.14);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--cream);
-    }
-
-    /* Шкала качества воздуха */
-    .aqi-card {
-      padding: 20px;
-    }
-
-    .aqi-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    .aqi-num {
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-    }
-
-    .aqi-badge {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(248, 241, 231, 0.09);
-      border: 1px solid rgba(248, 241, 231, 0.15);
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .aqi-bar-wrap {
-      position: relative;
-      margin-top: 16px;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #34D399 0%, #FBBF24 25%, #FB923C 50%, #EF4444 75%, #A855F7 100%);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
-    }
-
-    .aqi-marker {
-      position: absolute;
-      top: 50%;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--cream);
-      border: 3px solid var(--black);
-      box-shadow: 0 0 12px var(--cream);
-      transform: translate(-50%, -50%);
-      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .aqi-scale-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 8px;
-      font-size: 10px;
-      color: var(--cream-soft);
-    }
-
-    /* Капсулы Утро / День / Вечер */
-    .periods-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .period-item {
-      padding: 16px 18px;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .period-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      gap: 13px;
       min-width: 0;
     }
 
-    .period-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 15px;
-      background: rgba(248, 241, 231, 0.08);
-      border: 1px solid rgba(248, 241, 231, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .dial-metric-v {
       font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .period-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .period-sub {
-      font-size: 12px;
-      color: var(--cream-muted);
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-
-    .period-temp {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--cream);
+      line-height: 24px;
+      font-weight: 500;
+      margin-top: 3px;
       white-space: nowrap;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(91, 15, 24, 0.38);
-      border: 1px solid rgba(248, 241, 231, 0.15);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* ===== ВАЛЮТЫ ===== */
-    .rates-header-row {
+    .dial-ccy-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mini-ccy {
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--mut);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: inset 0 0 0 1px var(--line);
+      transition: all 0.2s ease;
+    }
+
+    .mini-ccy.active {
+      color: #070808;
+      background: #f2f3f3;
+      box-shadow: none;
+    }
+
+    .manual-row {
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 4px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .section-badge {
-      font-size: 12px;
-      color: var(--cream-muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(248, 241, 231, 0.07);
-      border: 1px solid rgba(248, 241, 231, 0.12);
-    }
-
-    .rates-list {
-      display: flex;
-      flex-direction: column;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: inset 0 0 0 1px var(--line);
       gap: 10px;
     }
 
-    .rate-card {
-      padding: 15px 18px;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .manual-row:focus-within {
+      box-shadow: inset 0 0 0 1px var(--g-line);
     }
 
-    .rate-card.selected {
-      border-color: rgba(248, 241, 231, 0.42);
-      background: var(--glass-wine);
-    }
-
-    .rate-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .flag-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 15px;
-      background: rgba(248, 241, 231, 0.08);
-      border: 1px solid rgba(248, 241, 231, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-    }
-
-    .rate-code {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .rate-name {
-      font-size: 12px;
-      color: var(--cream-muted);
-      margin-top: 2px;
-    }
-
-    .rate-right {
+    .manual-inp {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--txt);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
       text-align: right;
     }
 
-    .rate-val {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .rate-unit {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--cream-muted);
-    }
-
-    .diff-pill {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .diff-up {
-      background: rgba(52, 211, 153, 0.16);
-      color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.14);
-    }
-
-    .diff-down {
-      background: rgba(244, 63, 94, 0.18);
-      color: #FDA4AF;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      box-shadow: 0 0 12px rgba(244, 63, 94, 0.15);
-    }
-
-    .diff-flat {
-      background: rgba(248, 241, 231, 0.08);
-      color: var(--cream-muted);
-      border: 1px solid rgba(248, 241, 231, 0.14);
-    }
-
-    /* Мини-конвертер */
-    .converter-card {
-      padding: 20px;
-    }
-
-    .ccy-pills {
-      display: flex;
-      gap: 8px;
+    /* ===== Карточка F: Поток маршрутов валют (Best route) ===== */
+    .route-stage {
+      position: relative;
       margin-top: 12px;
+      width: 100%;
+      aspect-ratio: 384 / 200;
     }
 
-    .ccy-pill-btn {
-      flex: 1;
-      padding: 9px 0;
-      border-radius: 999px;
-      border: 1px solid rgba(248, 241, 231, 0.14);
-      background: rgba(11, 11, 11, 0.35);
-      color: var(--cream-muted);
-      font-size: 13px;
+    .route-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .node {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
       font-weight: 600;
-      font-family: inherit;
+      background: #141616;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .node.solid {
+      background: #f2f3f3;
+      color: #070808;
+    }
+
+    .rates-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rate-tile {
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: inset 0 0 0 1px var(--line);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .ccy-pill-btn.active {
-      background: var(--cream);
-      color: var(--black);
-      border-color: var(--cream);
-      box-shadow: 0 4px 16px rgba(248, 241, 231, 0.25);
+    .rate-tile.active {
+      background: rgba(70, 224, 164, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(70, 224, 164, 0.36);
     }
 
-    .conv-inputs {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-    }
-
-    .conv-box {
+    .rt-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      border-radius: 18px;
-      background: rgba(11, 11, 11, 0.42);
-      border: 1px solid rgba(248, 241, 231, 0.14);
+      font-size: 12px;
+      color: var(--mut);
     }
 
-    .conv-box:focus-within {
-      border-color: rgba(248, 241, 231, 0.42);
+    .rt-val {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
 
-    .conv-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--cream-muted);
-      margin-right: 10px;
-      flex-shrink: 0;
+    .diff-badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 500;
     }
 
-    .conv-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--cream);
-      font-size: 19px;
-      font-weight: 600;
-      text-align: right;
-      font-family: inherit;
+    .diff-up {
+      color: var(--g);
+      background: rgba(70, 224, 164, 0.12);
     }
 
-    .conv-input::placeholder {
-      color: var(--cream-soft);
+    .diff-down {
+      color: var(--red);
+      background: rgba(255, 107, 122, 0.14);
     }
 
-    /* ===== ФАКТ ДНЯ ===== */
-    .fact-hero-card {
-      padding: 28px 24px;
-      min-height: 260px;
+    .diff-flat {
+      color: var(--mut);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ===== Карточка G: Факт дня ===== */
+    .fact-body {
+      position: relative;
+      z-index: 2;
+      margin-top: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(242, 243, 243, 0.9);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .fact-foot {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-    }
-
-    .quote-mark {
-      font-size: 54px;
-      line-height: 0.7;
-      font-family: Georgia, serif;
-      color: rgba(248, 241, 231, 0.28);
-      margin-bottom: 12px;
-      user-select: none;
-    }
-
-    .fact-full-text {
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.62;
-      color: var(--cream);
-      letter-spacing: -0.01em;
-    }
-
-    .fact-actions {
-      display: flex;
       gap: 10px;
-      margin-top: 24px;
     }
 
-    .glass-btn {
-      flex: 1;
-      padding: 13px 16px;
-      border-radius: 999px;
-      background: rgba(248, 241, 231, 0.11);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(248, 241, 231, 0.22);
-      box-shadow: inset 0 1px 0.5px rgba(248, 241, 231, 0.3);
-      color: var(--cream);
-      font-family: inherit;
+    .halo-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 18px;
+      background: #f2f3f3;
+      color: #070808;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      font-weight: 500;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.18s ease, background 0.2s ease;
+      gap: 6px;
+      transition: transform 0.16s ease, opacity 0.2s ease;
     }
 
-    .glass-btn:active {
+    .halo-btn:active {
       transform: scale(0.96);
     }
 
-    .glass-btn-primary {
-      background: var(--cream);
-      color: var(--black);
-      border-color: var(--cream);
-    }
-
-    /* ===== ПЛАВАЮЩИЙ СТЕКЛЯННЫЙ ДОК СНИЗУ (iOS Liquid Glass) ===== */
-    .dock-wrapper {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      padding: 0 18px;
-      pointer-events: none;
-    }
-
-    .glass-dock {
-      pointer-events: auto;
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: 100%;
-      max-width: 390px;
-      padding: 6px;
-      border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(248, 241, 231, 0.14) 0%,
-        rgba(38, 8, 12, 0.62) 55%,
-        rgba(11, 11, 11, 0.78) 100%
-      );
-      backdrop-filter: blur(34px) saturate(190%);
-      -webkit-backdrop-filter: blur(34px) saturate(190%);
-      border: 1px solid rgba(248, 241, 231, 0.22);
-      box-shadow:
-        inset 0 1px 1px rgba(248, 241, 231, 0.36),
-        inset 0 -1px 1px rgba(91, 15, 24, 0.5),
-        0 20px 44px rgba(0, 0, 0, 0.72);
-    }
-
-    /* Жидкая перетекающая капсула активной вкладки */
-    .dock-pill {
-      position: absolute;
-      top: 6px;
-      bottom: 6px;
-      left: 6px;
-      border-radius: 999px;
-      background: linear-gradient(
-        145deg,
-        rgba(248, 241, 231, 0.24) 0%,
-        rgba(138, 25, 39, 0.55) 100%
-      );
-      border: 1px solid rgba(248, 241, 231, 0.32);
-      box-shadow:
-        inset 0 1px 1px rgba(248, 241, 231, 0.45),
-        0 6px 18px rgba(91, 15, 24, 0.55);
-      transition: transform 0.38s cubic-bezier(0.32, 1.15, 0.42, 1), width 0.38s cubic-bezier(0.32, 1.15, 0.42, 1);
-      pointer-events: none;
-    }
-
-    .dock-btn {
-      position: relative;
-      z-index: 2;
-      background: transparent;
-      border: none;
-      color: var(--cream-muted);
-      padding: 9px 4px;
-      border-radius: 999px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: inherit;
-      font-size: 10px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color 0.25s ease, transform 0.2s ease;
-    }
-
-    .dock-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: transform 0.25s ease;
-    }
-
-    .dock-btn.active {
-      color: var(--cream);
-    }
-
-    .dock-btn.active svg {
-      transform: scale(1.08);
-    }
-
-    /* Лоадер */
-    .skeleton {
-      opacity: 0.65;
-      animation: pulse 1.4s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 0.8; }
+    @media (max-width: 380px) {
+      .per { width: 184px; }
+      .per button { font-size: 10px; }
+      .globe-layout { grid-template-columns: 1fr 166px; }
+      .globe-stage { width: 166px; height: 166px; }
+      .globe-cv { left: 8px; top: 8px; width: 150px; height: 150px; }
+      .orbit-svg { width: 166px; height: 166px; }
+      .dial-layout { grid-template-columns: 156px 1fr; gap: 10px; }
+      .dial-stage, .dial-svg { width: 156px; height: 156px; }
+      .dial-val { font-size: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <!-- Живые облака свечения -->
+  <div class="mist-wrap">
+    <div class="mist mist-1" id="m1"></div>
+    <div class="mist mist-2" id="m2"></div>
   </div>
-  <div class="noise-overlay"></div>
 
-  <main class="app">
-    <!-- Шапка -->
-    <header class="top-bar">
-      <div class="brand-col">
-        <div class="city-label">
-          <span class="city-dot"></span>
-          <span>Ташкент</span>
-        </div>
-        <h1 class="date-title" id="dateTitle">Загрузка...</h1>
+  <div class="wrap" id="appRoot">
+    <!-- Шапка Halo -->
+    <header class="topbar">
+      <div class="mark">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13" stroke="#f2f3f3" stroke-width="2"/>
+          <circle cx="16" cy="16" r="6" fill="#46e0a4"/>
+        </svg>
+        <span>Ташкент</span>
       </div>
-      <div class="time-pill">
-        <span>✦</span>
-        <span id="updatedTime">--:--</span>
+      <div class="top-right">
+        <div class="wal"><i></i><span id="timePill">--:--</span></div>
+        <div class="ava">UZ</div>
       </div>
     </header>
 
-    <!-- ===== ВКЛАДКА 1: ОБЗОР (Bento) ===== -->
-    <section class="tab-view active" id="tab-overview">
-      <div class="glass glass-wine glass-clickable hero-weather" onclick="switchTab('weather')">
-        <div>
-          <div class="card-eyebrow">Погода сейчас</div>
-          <div class="hero-temp" id="ovTemp">--°</div>
-          <div class="hero-status" id="ovStatus">Обновление...</div>
-          <div class="hero-range" id="ovRange">от --° до --°</div>
+    <!-- Плавная скользящая навигация -->
+    <nav class="navs" id="navs" role="tablist">
+      <div class="navOn" id="navOn"></div>
+      <button type="button" data-nav="0">Обзор</button>
+      <button type="button" data-nav="1">Погода</button>
+      <button type="button" data-nav="2">Валюты</button>
+      <button type="button" data-nav="3">Факт</button>
+    </nav>
+
+    <!-- Hero-показатели (как TVL + 3 метрики) -->
+    <section class="hero-head" data-groups="0,1">
+      <div>
+        <div class="lbl" id="dateLbl">Загрузка сводки...</div>
+        <div class="tvl-row">
+          <span class="tvl-num" id="heroTemp">--°C</span>
+          <span class="pill" id="heroPill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            <span id="heroStatus">Загрузка...</span>
+          </span>
         </div>
-        <div class="hero-emoji-wrap" id="ovEmoji">🌤</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><div class="lbl">За сутки</div><b id="hsRange">-- / --</b></div>
+        <div class="hs"><div class="lbl">Воздух</div><b id="hsAqi">-- AQI</b></div>
+        <div class="hs"><div class="lbl">USD ЦБ</div><b id="hsUsd">--</b></div>
+      </div>
+    </section>
+
+    <!-- КАРТОЧКА A: Неоновый интерактивный график погоды -->
+    <section class="card" data-card="0" data-groups="0,1" id="cA">
+      <div class="mist" id="mA" style="left:45%;top:10px;width:280px;height:180px;background:rgba(214,255,236,0.12);filter:blur(48px)"></div>
+      <div class="card-head">
+        <div>
+          <div class="ct">Погода сегодня</div>
+          <div class="cs" id="perfSub">Прогноз по часам</div>
+        </div>
+        <div class="per" id="per" role="tablist">
+          <div class="perOn" id="perOn"></div>
+          <button type="button" data-per="0">День</button>
+          <button type="button" data-per="1">Утро</button>
+          <button type="button" data-per="2">Вечер</button>
+          <button type="button" data-per="3">Осад.</button>
+        </div>
       </div>
 
-      <div class="bento-row">
-        <div class="glass glass-clickable bento-card" onclick="switchTab('weather')">
-          <div class="card-eyebrow">
-            <span>Воздух</span>
-            <span>AQI</span>
+      <div class="chart-box">
+        <svg class="chart-svg" id="chart" viewBox="0 0 440 190"></svg>
+        <div id="calls"></div>
+      </div>
+
+      <div class="period-strip" id="periodStrip"></div>
+    </section>
+
+    <!-- КАРТОЧКА C: 3D Глобус + Качество воздуха AQI -->
+    <section class="card" data-card="1" data-groups="0,1" id="cC">
+      <div class="card-head">
+        <div>
+          <div class="ct">Атмосфера</div>
+          <div class="cs">Качество воздуха · US AQI</div>
+        </div>
+      </div>
+
+      <div class="globe-layout">
+        <div>
+          <div class="aqi-big" id="hp">0</div>
+          <div class="aqi-tag" id="aqiStatusTxt">Оценка...</div>
+          <div class="up-bars" id="up"></div>
+        </div>
+        <div class="globe-stage">
+          <canvas class="globe-cv" id="globe" width="340" height="340"></canvas>
+          <svg class="orbit-svg" id="orbit" viewBox="0 0 196 196"></svg>
+          <div class="gn-call" id="gn1">Ташкент <b>41.3°N</b></div>
+          <div class="gn-call" id="gn2">Воздух <b id="gnAqi">--</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАРТОЧКА D: Светящиеся столбы (Температура по часам) -->
+    <section class="card" data-card="2" data-groups="0,1" id="cD">
+      <div class="card-head">
+        <div>
+          <div class="ct">Динамика дня</div>
+          <div class="cs">Температура по ключевым часам</div>
+        </div>
+      </div>
+      <div class="pillars-stage" id="pils"></div>
+    </section>
+
+    <!-- КАРТОЧКА F: Анимированные потоки валют ЦБ РУз -->
+    <section class="card" data-card="3" data-groups="0,2" id="cF">
+      <div class="card-head">
+        <div>
+          <div class="ct">Курсы ЦБ РУз</div>
+          <div class="cs" id="rsub">ЦБ → 4 валюты → UZS</div>
+        </div>
+      </div>
+
+      <div class="route-stage">
+        <svg class="route-svg" id="route" viewBox="0 0 384 200"></svg>
+        <div id="rnodes"></div>
+      </div>
+
+      <div class="rates-grid" id="ratesGrid"></div>
+    </section>
+
+    <!-- КАРТОЧКА E: Интерактивное 72-рисковое кольцо (Конвертер в сумы) -->
+    <section class="card" data-card="4" data-groups="0,2" id="cE">
+      <div class="card-head">
+        <div>
+          <div class="ct">Конвертер</div>
+          <div class="cs">Крути кольцо пальцем</div>
+        </div>
+      </div>
+
+      <div class="dial-layout">
+        <div class="dial-stage">
+          <svg class="dial-svg" id="dial" viewBox="0 0 240 240"></svg>
+          <div class="dial-center">
+            <div class="lbl" id="dialCcyLbl">USD</div>
+            <div class="dial-val" id="dv">0</div>
+            <div class="lbl">крути ↻</div>
+          </div>
+        </div>
+
+        <div class="dial-side">
+          <div class="dial-ccy-pills" id="dialCcyPills">
+            <button type="button" class="mini-ccy active" data-ccy="USD">USD</button>
+            <button type="button" class="mini-ccy" data-ccy="CNY">CNY</button>
+            <button type="button" class="mini-ccy" data-ccy="KRW">KRW</button>
+            <button type="button" class="mini-ccy" data-ccy="RUB">RUB</button>
           </div>
           <div>
-            <div class="bento-value" id="ovAqi">--</div>
-            <div class="bento-sub" id="ovAqiStatus">Загрузка...</div>
-          </div>
-        </div>
-
-        <div class="glass glass-clickable bento-card" onclick="switchTab('rates')">
-          <div class="card-eyebrow">
-            <span>🇺🇸 USD</span>
-            <span>ЦБ</span>
+            <div class="lbl">Итого в сумах</div>
+            <div class="dial-metric-v" id="rw">0 сум</div>
           </div>
           <div>
-            <div class="bento-value" id="ovUsd">--</div>
-            <div id="ovUsdDiff"></div>
+            <div class="lbl">Курс ЦБ</div>
+            <div class="dial-metric-v" id="dialRate" style="font-size:17px">--</div>
           </div>
         </div>
       </div>
 
-      <div class="glass glass-clickable mini-fact-card" onclick="switchTab('fact')">
-        <div class="card-eyebrow">
-          <span>💡 Факт дня</span>
-          <span>Читать →</span>
-        </div>
-        <p class="mini-fact-text" id="ovFact">Загружаем интересный факт...</p>
+      <div class="manual-row">
+        <span class="lbl" id="manualLbl" style="color:var(--txt);font-weight:500">Точная сумма (USD)</span>
+        <input type="number" inputmode="decimal" class="manual-inp" id="manualInp" value="100" placeholder="0" />
       </div>
     </section>
 
-    <!-- ===== ВКЛАДКА 2: ПОГОДА ===== -->
-    <section class="tab-view" id="tab-weather">
-      <div class="glass glass-wine weather-big-card">
-        <div class="weather-big-icon" id="wBigEmoji">🌤</div>
-        <div class="weather-big-temp" id="wBigTemp">--°</div>
-        <div class="weather-big-status" id="wBigStatus">--</div>
-        <div class="minmax-pills">
-          <span class="pill-chip" id="wMin">Мин: --°</span>
-          <span class="pill-chip" id="wMax">Макс: --°</span>
-        </div>
-      </div>
-
-      <div class="glass aqi-card">
-        <div class="card-eyebrow">
-          <span>🌫 Качество воздуха</span>
-          <span>US AQI</span>
-        </div>
-        <div class="aqi-header">
-          <div class="aqi-num" id="wAqiNum">--</div>
-          <div class="aqi-badge" id="wAqiBadge">--</div>
-        </div>
-        <div class="aqi-bar-wrap">
-          <div class="aqi-marker" id="aqiMarker" style="left: 10%;"></div>
-        </div>
-        <div class="aqi-scale-labels">
-          <span>0</span>
-          <span>50</span>
-          <span>100</span>
-          <span>150</span>
-          <span>200+</span>
-        </div>
-      </div>
-
-      <div class="periods-list" id="periodsList"></div>
-    </section>
-
-    <!-- ===== ВКЛАДКА 3: ВАЛЮТЫ ===== -->
-    <section class="tab-view" id="tab-rates">
-      <div class="rates-header-row">
-        <div class="section-title">Курсы ЦБ РУз</div>
-        <div class="section-badge" id="ratesDate">ЦБ РУз</div>
-      </div>
-
-      <div class="rates-list" id="ratesList"></div>
-
-      <div class="glass glass-wine converter-card">
-        <div class="card-eyebrow">
-          <span>⇄ Быстрый конвертер</span>
-          <span>в сумы</span>
-        </div>
-        <div class="ccy-pills" id="ccyPills">
-          <button class="ccy-pill-btn active" data-ccy="USD">USD</button>
-          <button class="ccy-pill-btn" data-ccy="CNY">CNY</button>
-          <button class="ccy-pill-btn" data-ccy="KRW">KRW</button>
-          <button class="ccy-pill-btn" data-ccy="RUB">RUB</button>
-        </div>
-        <div class="conv-inputs">
-          <div class="conv-box">
-            <span class="conv-label" id="convForeignLabel">🇺🇸 USD</span>
-            <input type="number" inputmode="decimal" id="convForeign" class="conv-input" value="100" placeholder="0" />
-          </div>
-          <div class="conv-box">
-            <span class="conv-label">🇺🇿 UZS</span>
-            <input type="number" inputmode="decimal" id="convUzs" class="conv-input" placeholder="0" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== ВКЛАДКА 4: ФАКТ ДНЯ ===== -->
-    <section class="tab-view" id="tab-fact">
-      <div class="glass glass-wine fact-hero-card">
+    <!-- КАРТОЧКА G: Факт дня -->
+    <section class="card" data-card="5" data-groups="0,3" id="cG">
+      <div class="mist" style="right:-60px;top:-60px;width:220px;height:180px;background:rgba(70,224,164,0.13);filter:blur(52px)"></div>
+      <div class="card-head">
         <div>
-          <div class="card-eyebrow" style="margin-bottom: 18px;">
-            <span>💡 Интересный факт</span>
-            <span>На сегодня</span>
-          </div>
-          <div class="quote-mark">“</div>
-          <p class="fact-full-text" id="factFullText">Загрузка факта...</p>
-        </div>
-
-        <div class="fact-actions">
-          <button class="glass-btn glass-btn-primary" id="copyFactBtn" onclick="copyFact()">
-            <span>Скопировать</span>
-          </button>
+          <div class="ct">Факт дня</div>
+          <div class="cs">Ежедневный инсайт</div>
         </div>
       </div>
+      <p class="fact-body" id="factText">Загружаем интересный факт...</p>
+      <div class="fact-foot">
+        <span class="lbl">Обновляется каждое утро</span>
+        <button type="button" class="halo-btn" id="copyBtn">Скопировать</button>
+      </div>
     </section>
-  </main>
-
-  <!-- ===== ПЛАВАЮЩИЙ СТЕКЛЯННЫЙ ДОК ===== -->
-  <nav class="dock-wrapper">
-    <div class="glass-dock" id="glassDock">
-      <div class="dock-pill" id="dockPill"></div>
-
-      <button class="dock-btn active" data-tab="overview" onclick="switchTab('overview')">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7" rx="2"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="2"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="2"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="2"></rect>
-        </svg>
-        <span>Обзор</span>
-      </button>
-
-      <button class="dock-btn" data-tab="weather" onclick="switchTab('weather')">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3v2m0 14v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M3 12h2m14 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-          <circle cx="12" cy="12" r="4"></circle>
-        </svg>
-        <span>Погода</span>
-      </button>
-
-      <button class="dock-btn" data-tab="rates" onclick="switchTab('rates')">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M14.5 9.5c0-1.38-1.12-2-2.5-2s-2.5.62-2.5 2c0 2.5 5 1.5 5 4.5 0 1.38-1.12 2.25-2.5 2.25s-2.5-.87-2.5-2.25"></path>
-          <path d="M12 6v1.5m0 9V18"></path>
-        </svg>
-        <span>Валюты</span>
-      </button>
-
-      <button class="dock-btn" data-tab="fact" onclick="switchTab('fact')">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path>
-          <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
-        </svg>
-        <span>Факт</span>
-      </button>
-    </div>
-  </nav>
+  </div>
 
   <script>
-    // Инициализация Telegram Web App
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      try {
-        tg.setHeaderColor('#0B0B0B');
-        tg.setBackgroundColor('#0B0B0B');
-      } catch (e) {}
-    }
-
-    function haptic(type = 'selection') {
-      if (!tg || !tg.HapticFeedback) return;
-      try {
-        if (type === 'selection') tg.HapticFeedback.selectionChanged();
-        else tg.HapticFeedback.impactOccurred('light');
-      } catch (e) {}
-    }
-
-    // Конфиг валют
-    const CCY_META = {
-      USD: { flag: '🇺🇸', name: 'Доллар США' },
-      CNY: { flag: '🇨🇳', name: 'Китайский юань' },
-      KRW: { flag: '🇰🇷', name: 'Корейская вона' },
-      RUB: { flag: '🇷🇺', name: 'Российский рубль' }
-    };
-
-    let appData = null;
-    let selectedCcy = 'USD';
-
-    // ===== Переключение вкладок и плавающая капсула =====
-    function updateDockPill() {
-      const dock = document.getElementById('glassDock');
-      const pill = document.getElementById('dockPill');
-      const activeBtn = dock.querySelector('.dock-btn.active');
-      if (!activeBtn) return;
-
-      const dockRect = dock.getBoundingClientRect();
-      const btnRect = activeBtn.getBoundingClientRect();
-      const offsetX = btnRect.left - dockRect.left - 6;
-
-      pill.style.width = `${btnRect.width}px`;
-      pill.style.transform = `translateX(${offsetX}px)`;
-    }
-
-    function switchTab(tabId) {
-      const current = document.querySelector('.dock-btn.active');
-      if (current && current.dataset.tab === tabId) return;
-
-      haptic('selection');
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.dock-btn').forEach(el => el.classList.remove('active'));
-
-      const targetView = document.getElementById(`tab-${tabId}`);
-      const targetBtn = document.querySelector(`.dock-btn[data-tab="${tabId}"]`);
-      if (targetView) targetView.classList.add('active');
-      if (targetBtn) targetBtn.classList.add('active');
-
-      updateDockPill();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    window.addEventListener('resize', updateDockPill);
-
-    // ===== Хелперы форматирования =====
-    function extractEmoji(text = '') {
-      const m = text.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]+/u);
-      return m ? m[0] : '🌤';
-    }
-
-    function stripEmoji(text = '') {
-      return text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/gu, '').trim();
-    }
-
-    function formatSignedTemp(t) {
-      if (t === undefined || t === null) return '--°';
-      return `${t > 0 ? '+' : ''}${t}°`;
-    }
-
-    function formatRate(val) {
-      const num = parseFloat(val);
-      if (isNaN(num)) return 'N/A';
-      return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function buildDiffHtml(diff) {
-      const num = parseFloat(diff);
-      if (!diff || isNaN(num) || num === 0) {
-        return `<span class="diff-pill diff-flat">0.00</span>`;
+    (() => {
+      // ===== Telegram WebApp интеграция =====
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        try {
+          tg.setHeaderColor('#070808');
+          tg.setBackgroundColor('#070808');
+        } catch (e) {}
       }
-      if (num > 0) {
-        return `<span class="diff-pill diff-up">+${diff.toString().replace('+', '')}</span>`;
-      }
-      return `<span class="diff-pill diff-down">${diff}</span>`;
-    }
-
-    function parsePeriod(str = '') {
-      const idx = str.indexOf(',');
-      if (idx === -1) return { temp: str, desc: '' };
-      return {
-        temp: str.slice(0, idx).trim(),
-        desc: str.slice(idx + 1).trim()
+      const haptic = (kind = 'sel') => {
+        if (!tg || !tg.HapticFeedback) return;
+        try {
+          if (kind === 'sel') tg.HapticFeedback.selectionChanged();
+          else tg.HapticFeedback.impactOccurred('light');
+        } catch (e) {}
       };
-    }
 
-    // ===== Конвертер =====
-    function selectConverterCcy(ccy) {
-      selectedCcy = ccy;
-      haptic('light');
-      document.querySelectorAll('.ccy-pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.ccy === ccy);
+      // ===== Математика и утилиты из Halo Dashboard =====
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const eo = t => 1 - Math.pow(1 - cl(t), 5);
+      const eio = t => { t = cl(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      const now = () => performance.now() / 1000;
+      const $ = id => document.getElementById(id);
+      const put = (e, k, v) => { if (e && e['__' + k] !== v) { e['__' + k] = v; e[k] = v; } };
+      const fmtRu = (v, d = 0) => Number(v).toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+      const setCardAnim = (el, o, y = 0, b = 0, s = 1) => {
+        el.style.opacity = o;
+        el.style.transform = `translateY(${y}px) scale(${s})`;
+        el.style.filter = b > 0.08 ? `blur(${b.toFixed(2)}px)` : 'none';
+      };
+
+      // ===== Состояние приложения =====
+      let appData = null;
+      let tA = now(); // старт анимации появления
+      let nav = 0, navFrom = 0, tNav = -1e9;
+      let per = 0, perFrom = 0, tPer = -1e9;
+      let selectedCcy = 'USD';
+
+      // Данные режимов графика (обновятся реальными после fetch data.json)
+      let CHART_MODES = [
+        { sub: 'Температура за 24 часа', unit: '°C', hours: [], raw: [], norm: Array(18).fill(0.5), calls: [[4, 'Утро', '--°'], [10, 'День', '--°'], [15, 'Вечер', '--°']] },
+        { sub: 'Утренние часы · 06:00–12:00', unit: '°C', hours: [], raw: [], norm: Array(18).fill(0.5), calls: [[2, '06:00', '--°'], [9, '09:00', '--°'], [15, '11:00', '--°']] },
+        { sub: 'Вечер и ночь · 16:00–23:00', unit: '°C', hours: [], raw: [], norm: Array(18).fill(0.5), calls: [[3, '18:00', '--°'], [9, '20:00', '--°'], [15, '23:00', '--°']] },
+        { sub: 'Вероятность осадков · %', unit: '%', hours: [], raw: [], norm: Array(18).fill(0.1), calls: [[4, 'Утро', '0%'], [10, 'День', '0%'], [15, 'Вечер', '0%']] }
+      ];
+      let ptsFrom = CHART_MODES[0].norm.slice();
+      let pillarData = [
+        { lbl: '06ч', val: 8, h: 0.4 },
+        { lbl: '09ч', val: 11, h: 0.55 },
+        { lbl: '12ч', val: 16, h: 0.8 },
+        { lbl: '15ч', val: 18, h: 0.92 },
+        { lbl: '18ч', val: 14, h: 0.68 },
+        { lbl: '21ч', val: 10, h: 0.48 }
+      ];
+
+      let targetTemp = 0;
+      let targetAqi = 0;
+      let targetUsd = 0;
+
+      // ===== 1. Навигация с плавной белой капсулой =====
+      const navBox = $('navs'), navOn = $('navOn');
+      const navBtns = [...navBox.querySelectorAll('button')];
+      const allCards = [...document.querySelectorAll('.card')];
+      const groupEls = [...document.querySelectorAll('[data-groups]')];
+
+      function applyTabVisibility(tabIdx) {
+        groupEls.forEach(el => {
+          const allowed = el.dataset.groups.split(',').map(Number);
+          el.classList.toggle('hidden-tab', !allowed.includes(tabIdx));
+        });
+      }
+
+      navBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          if (i === nav) return;
+          haptic('sel');
+          navFrom = lerp(navFrom, nav, eio(seg(now(), tNav, tNav + 0.42)));
+          nav = i;
+          tNav = now();
+          applyTabVisibility(i);
+          tA = now() - 0.52; // лёгкий повторный каскад появления карточек раздела
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
-      document.querySelectorAll('.rate-card').forEach(card => {
-        card.classList.toggle('selected', card.dataset.ccy === ccy);
+
+      // ===== 2. Переключатель графика (День / Утро / Вечер / Осадки) =====
+      const perBox = $('per'), perOn = $('perOn');
+      const perBtns = [...perBox.querySelectorAll('button')];
+      const mk = () => eio(seg(now(), tPer, tPer + (reduce ? 0 : 0.65)));
+      const curPts = () => {
+        const k = mk();
+        return CHART_MODES[per].norm.map((v, i) => lerp(ptsFrom[i], v, k));
+      };
+
+      perBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          if (i === per) return;
+          haptic('sel');
+          ptsFrom = curPts();
+          perFrom = lerp(perFrom, per, mk());
+          per = i;
+          tPer = now();
+          chartSig = '';
+        });
       });
-      const meta = CCY_META[ccy] || { flag: '', name: ccy };
-      document.getElementById('convForeignLabel').textContent = `${meta.flag} ${ccy}`;
-      calcFromForeign();
-    }
 
-    function getRateNum(ccy) {
-      if (!appData || !appData.rates || !appData.rates[ccy]) return 0;
-      return parseFloat(appData.rates[ccy].rate) || 0;
-    }
+      // ===== 3. Неоновый Bezier-график (с ведением пальцем) =====
+      const chart = $('chart'), callsBox = $('calls');
+      let hx = null, chartSig = '';
+      const localSvg = (el, e, W, H) => {
+        const r = el.getBoundingClientRect();
+        return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H];
+      };
+      chart.addEventListener('pointerdown', e => { chart.setPointerCapture(e.pointerId); hx = localSvg(chart, e, 440, 190)[0]; chartSig = ''; });
+      chart.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'mouse' || hx !== null) { hx = localSvg(chart, e, 440, 190)[0]; chartSig = ''; } });
+      const clrChart = () => { hx = null; chartSig = ''; };
+      chart.addEventListener('pointerup', clrChart);
+      chart.addEventListener('pointerleave', clrChart);
+      chart.addEventListener('pointercancel', clrChart);
 
-    function calcFromForeign() {
-      const rate = getRateNum(selectedCcy);
-      const val = parseFloat(document.getElementById('convForeign').value);
-      const out = document.getElementById('convUzs');
-      if (!rate || isNaN(val)) {
-        out.value = '';
-        return;
-      }
-      out.value = Math.round(val * rate);
-    }
-
-    function calcFromUzs() {
-      const rate = getRateNum(selectedCcy);
-      const val = parseFloat(document.getElementById('convUzs').value);
-      const out = document.getElementById('convForeign');
-      if (!rate || isNaN(val)) {
-        out.value = '';
-        return;
-      }
-      out.value = +(val / rate).toFixed(2);
-    }
-
-    document.getElementById('convForeign').addEventListener('input', calcFromForeign);
-    document.getElementById('convUzs').addEventListener('input', calcFromUzs);
-    document.querySelectorAll('.ccy-pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => selectConverterCcy(btn.dataset.ccy));
-    });
-
-    // ===== Копирование факта =====
-    function copyFact() {
-      if (!appData || !appData.fact) return;
-      haptic('light');
-      const btn = document.getElementById('copyFactBtn');
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(appData.fact).catch(() => {});
-      }
-      btn.innerHTML = '<span>✓ Скопировано</span>';
-      setTimeout(() => {
-        btn.innerHTML = '<span>Скопировать</span>';
-      }, 1800);
-    }
-
-    // ===== Отрисовка данных =====
-    function renderApp(data) {
-      appData = data;
-
-      document.getElementById('dateTitle').textContent = data.day_title || data.day_str || 'Сегодня';
-      document.getElementById('updatedTime').textContent = data.updated_time || '--:--';
-
-      // --- Погода ---
-      const w = data.weather;
-      if (w) {
-        const emoji = extractEmoji(w.status);
-        const cleanStatus = stripEmoji(w.status);
-
-        document.getElementById('ovTemp').textContent = formatSignedTemp(w.current);
-        document.getElementById('ovStatus').textContent = cleanStatus;
-        document.getElementById('ovRange').textContent = `от ${formatSignedTemp(w.min)} до ${formatSignedTemp(w.max)}`;
-        document.getElementById('ovEmoji').textContent = emoji;
-
-        document.getElementById('wBigEmoji').textContent = emoji;
-        document.getElementById('wBigTemp').textContent = formatSignedTemp(w.current);
-        document.getElementById('wBigStatus').textContent = cleanStatus;
-        document.getElementById('wMin').textContent = `Мин: ${formatSignedTemp(w.min)}`;
-        document.getElementById('wMax').textContent = `Макс: ${formatSignedTemp(w.max)}`;
-
-        const periods = [
-          { icon: '🌅', title: 'Утро', sub: 'до 11:00', raw: w.morning },
-          { icon: '☀️', title: 'День', sub: '12:00–17:00', raw: w.day },
-          { icon: '🌙', title: 'Вечер', sub: 'после 18:00', raw: w.evening }
-        ];
-
-        document.getElementById('periodsList').innerHTML = periods.map(p => {
-          const parsed = parsePeriod(p.raw);
-          return `
-            <div class="glass period-item">
-              <div class="period-left">
-                <div class="period-icon">${p.icon}</div>
-                <div>
-                  <div class="period-title">${p.title} <span style="font-weight:400; color:var(--cream-soft); font-size:12px;">${p.sub}</span></div>
-                  <div class="period-sub">${parsed.desc}</div>
-                </div>
-              </div>
-              <div class="period-temp">${parsed.temp}</div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        document.getElementById('ovStatus').textContent = 'Данные недоступны';
+      function smooth(Q) {
+        let d = `M${Q[0][0].toFixed(1)},${Q[0][1].toFixed(1)}`;
+        for (let i = 1; i < Q.length; i++) {
+          const p0 = Q[i - 2] || Q[i - 1], p1 = Q[i - 1], p2 = Q[i], p3 = Q[i + 1] || p2;
+          d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+        }
+        return d;
       }
 
-      // --- Воздух (AQI) ---
-      const airStr = data.air || 'Данные недоступны';
-      const aqiMatch = airStr.match(/(\d+)/);
-      const aqiVal = aqiMatch ? parseInt(aqiMatch[1], 10) : null;
-      const statusMatch = airStr.match(/\((.+)\)/);
-      const aqiStatusText = statusMatch ? statusMatch[1] : airStr;
-
-      document.getElementById('ovAqi').textContent = aqiVal !== null ? aqiVal : '—';
-      document.getElementById('ovAqiStatus').textContent = aqiStatusText;
-      document.getElementById('wAqiNum').textContent = aqiVal !== null ? `${aqiVal} AQI` : '—';
-      document.getElementById('wAqiBadge').textContent = aqiStatusText;
-
-      if (aqiVal !== null) {
-        const percent = Math.min(97, Math.max(3, (aqiVal / 220) * 100));
-        document.getElementById('aqiMarker').style.left = `${percent}%`;
+      let callEls = [];
+      function rebuildCallEls() {
+        const m = CHART_MODES[per];
+        callsBox.innerHTML = m.calls.map(c => `<div class="call">${c[1]} <b>${c[2]}</b></div>`).join('');
+        callEls = [...callsBox.children];
       }
+      rebuildCallEls();
 
-      // --- Валюты ---
-      const rates = data.rates;
-      document.getElementById('ratesDate').textContent = data.rates_date || 'ЦБ РУз';
+      let lastCallPer = -1;
+      function drawChart(pts, prog) {
+        if (lastCallPer !== per) { lastCallPer = per; rebuildCallEls(); }
+        const sig = pts.map(v => v.toFixed(3)).join() + '|' + prog.toFixed(3) + '|' + (hx === null ? '' : hx.toFixed(1)) + '|' + per;
+        if (sig === chartSig) return;
+        chartSig = sig;
 
-      if (rates) {
-        if (rates.USD) {
-          document.getElementById('ovUsd').textContent = Math.round(parseFloat(rates.USD.rate)).toLocaleString('ru-RU');
-          document.getElementById('ovUsdDiff').innerHTML = buildDiffHtml(rates.USD.diff);
+        const w = 440, h = 190, n = pts.length;
+        const Q = pts.map((v, i) => [10 + (i / (n - 1)) * (w - 20), h - 16 - v * (h - 64)]);
+        const lastIdx = prog * (n - 1), k = Math.floor(lastIdx);
+        const cut = Q.slice(0, k + 1);
+        if (k < n - 1) {
+          const f = lastIdx - k;
+          cut.push([lerp(Q[k][0], Q[k + 1][0], f), lerp(Q[k][1], Q[k + 1][1], f)]);
+        }
+        const d = smooth(cut), end = cut[cut.length - 1];
+        let dots = '';
+        for (let i = 0; i <= 8; i++) {
+          dots += `<circle cx="${10 + i * (w - 20) / 8}" cy="${h - 4}" r="1.5" fill="rgba(255,255,255,.2)"/>`;
         }
 
-        const codes = ['USD', 'CNY', 'KRW', 'RUB'];
-        document.getElementById('ratesList').innerHTML = codes.map(code => {
-          const item = rates[code] || {};
-          const meta = CCY_META[code];
-          return `
-            <div class="glass glass-clickable rate-card ${code === selectedCcy ? 'selected' : ''}" data-ccy="${code}" onclick="selectConverterCcy('${code}')">
-              <div class="rate-left">
-                <div class="flag-circle">${meta.flag}</div>
-                <div>
-                  <div class="rate-code">1 ${code}</div>
-                  <div class="rate-name">${meta.name}</div>
-                </div>
-              </div>
-              <div class="rate-right">
-                <div class="rate-val">${formatRate(item.rate)} <span class="rate-unit">сум</span></div>
-                <div>${buildDiffHtml(item.diff)}</div>
-              </div>
-            </div>
-          `;
-        }).join('');
+        const mode = CHART_MODES[per];
+        let stems = '';
+        mode.calls.forEach((c, idx) => {
+          const p = Q[c[0]];
+          if (p && prog * (n - 1) >= c[0]) {
+            const topY = Math.max(28, p[1] - 42);
+            stems += `<line x1="${p[0]}" y1="${p[1] - 6}" x2="${p[0]}" y2="${topY}" stroke="rgba(255,255,255,.2)" stroke-dasharray="2 3"/>
+                      <circle cx="${p[0]}" cy="${p[1]}" r="3.8" fill="#070808" stroke="#46e0a4" stroke-width="2"/>`;
+          }
+        });
 
-        calcFromForeign();
-      } else {
-        document.getElementById('ratesList').innerHTML = `
-          <div class="glass rate-card"><div class="rate-name">Курсы валют временно недоступны</div></div>
+        let tip = '';
+        if (hx !== null && prog >= 0.98) {
+          const x = cl(hx, 10, w - 10);
+          const frac = (x - 10) / (w - 20);
+          const fi = frac * (n - 1), j = Math.min(n - 2, Math.floor(fi));
+          const f = fi - j;
+          const y = lerp(Q[j][1], Q[j + 1][1], f);
+          const rawVal = mode.raw.length ? lerp(mode.raw[j], mode.raw[j + 1], f) : 0;
+          const hr = mode.hours.length ? mode.hours[Math.round(fi)] : '';
+          const valStr = mode.unit === '%' ? `${Math.round(rawVal)}%` : `${rawVal > 0 ? '+' : ''}${Math.round(rawVal)}°C`;
+          const tx = Math.min(Math.max(x - 56, 6), w - 122);
+          const ty = Math.max(y - 44, 4);
+          tip = `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="rgba(255,255,255,.26)"/>
+                 <circle cx="${x}" cy="${y}" r="9" fill="rgba(70,224,164,.22)"/>
+                 <circle cx="${x}" cy="${y}" r="4.5" fill="#f2f3f3"/>
+                 <g transform="translate(${tx},${ty})">
+                   <rect width="114" height="30" rx="15" fill="rgba(14,16,16,.95)" stroke="rgba(70,224,164,.45)"/>
+                   <text x="57" y="19" text-anchor="middle" fill="#f2f3f3" font-size="12" font-weight="500" font-family="Instrument Sans, Inter, sans-serif">${hr ? hr + ' · ' : ''}${valStr}</text>
+                 </g>`;
+        }
+
+        chart.innerHTML = `
+          <defs>
+            <linearGradient id="haloArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#46e0a4" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#46e0a4" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="haloGlow" x="-10%" y="-50%" width="120%" height="200%">
+              <feGaussianBlur stdDeviation="5"/>
+            </filter>
+          </defs>
+          ${dots}
+          <path d="${d}L${end[0].toFixed(1)},${h}L${Q[0][0].toFixed(1)},${h}Z" fill="url(#haloArea)"/>
+          <path d="${d}" fill="none" stroke="#46e0a4" stroke-width="5.5" opacity=".45" filter="url(#haloGlow)"/>
+          <path d="${d}" fill="none" stroke="#e9fff5" stroke-width="2.2" stroke-linecap="round"/>
+          ${stems}
+          ${tip}
         `;
+
+        mode.calls.forEach((c, idx) => {
+          const p = Q[c[0]], el = callEls[idx];
+          if (!p || !el) return;
+          const v = eo(cl((prog * (n - 1) - c[0]) * 1.4));
+          const topY = Math.max(28, p[1] - 42);
+          el.style.left = `${(p[0] / w) * 100}%`;
+          el.style.top = `${((topY - 4) / h) * 100}%`;
+          const fadeNear = hx !== null && Math.abs(hx - p[0]) < 65 ? 0.18 : 1;
+          el.style.opacity = v * fadeNear;
+        });
       }
 
-      // --- Факт ---
-      const fact = data.fact || 'Факт временно недоступен';
-      document.getElementById('ovFact').textContent = fact;
-      document.getElementById('factFullText').textContent = fact;
-    }
-
-    // Загрузка свежего data.json (с защитой от кэша)
-    async function loadData() {
-      try {
-        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        renderApp(data);
-      } catch (err) {
-        console.error(err);
-        document.getElementById('dateTitle').textContent = 'Нет данных';
-        document.getElementById('ovFact').textContent = 'Запусти GitHub Actions, чтобы сформировать первый файл data.json.';
+      // ===== 4. 3D-глобус из 520 точек (крутится пальцем с инерцией!) =====
+      const GP = [];
+      for (let i = 0; i < 520; i++) {
+        const y = 1 - 2 * (i + 0.5) / 520;
+        const r = Math.sqrt(1 - y * y);
+        const a = i * 2.399963;
+        GP.push([Math.cos(a) * r, y, Math.sin(a) * r]);
       }
-    }
+      const gcv = $('globe'), gx = gcv.getContext('2d');
+      let rot = 0, rotV = 0.38, gdrag = null;
+      gcv.addEventListener('pointerdown', e => {
+        gdrag = { x: e.clientX, r: rot, id: e.pointerId };
+        gcv.setPointerCapture(e.pointerId);
+        gcv.style.cursor = 'grabbing';
+      });
+      gcv.addEventListener('pointermove', e => {
+        if (gdrag && gdrag.id === e.pointerId) {
+          const prev = rot;
+          rot = gdrag.r + (e.clientX - gdrag.x) / 55;
+          rotV = (rot - prev) * 55;
+        }
+      });
+      const gUp = () => { gdrag = null; gcv.style.cursor = ''; };
+      gcv.addEventListener('pointerup', gUp);
+      gcv.addEventListener('pointercancel', gUp);
 
-    window.addEventListener('DOMContentLoaded', () => {
-      requestAnimationFrame(updateDockPill);
-      loadData();
-    });
+      function drawGlobe(v) {
+        const W = 340, R = 132 * (0.85 + 0.15 * v);
+        gx.clearRect(0, 0, W, W);
+        const tl = 0.35, cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tl), st = Math.sin(tl);
+        const g = gx.createRadialGradient(W / 2 - 40, W / 2 - 46, 8, W / 2, W / 2, R * 1.12);
+        g.addColorStop(0, 'rgba(214,255,236,.12)');
+        g.addColorStop(1, 'rgba(214,255,236,0)');
+        gx.fillStyle = g;
+        gx.beginPath();
+        gx.arc(W / 2, W / 2, R * 1.12, 0, 7);
+        gx.fill();
+
+        const buck = new Map();
+        GP.forEach((p, i) => {
+          const x = p[0] * cr + p[2] * sr;
+          const z = -p[0] * sr + p[2] * cr;
+          const y = p[1], y2 = y * ct - z * st, z2 = y * st + z * ct;
+          const sc = eo(cl(v * 1.6 - (i % 40) / 40 * 0.6));
+          const a = Math.round((z2 > 0 ? 0.25 + 0.75 * z2 : 0.08) * v * 20) / 20;
+          const key = (z2 > 0.58 ? 'g' : 'w') + a + (z2 > 0 ? 'b' : 's');
+          let b = buck.get(key);
+          if (!b) { b = []; buck.set(key, b); }
+          b.push(W / 2 + x * R * sc, W / 2 - y2 * R * sc);
+        });
+
+        buck.forEach((pts, key) => {
+          const a = parseFloat(key.slice(1));
+          if (a <= 0) return;
+          const r = key.endsWith('b') ? 2.2 : 1.5;
+          gx.fillStyle = `rgba(${key[0] === 'g' ? '200,255,230' : '242,243,243'},${a})`;
+          gx.beginPath();
+          for (let j = 0; j < pts.length; j += 2) {
+            gx.moveTo(pts[j] + r, pts[j + 1]);
+            gx.arc(pts[j], pts[j + 1], r, 0, 7);
+          }
+          gx.fill();
+        });
+      }
+
+      // 12 микро-полосок чистоты воздуха (как Uptime в Halo)
+      const upBox = $('up'), upEls = [];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('i');
+        upBox.appendChild(el);
+        upEls.push(el);
+      }
+      const gn = [$('gn1'), $('gn2')];
+
+      // ===== 5. Светящиеся столбы (Pillars) =====
+      const pilsBox = $('pils');
+      let pilCols = [], pilBars = [], pilVals = [], pHov = -1;
+
+      function buildPillars() {
+        pilsBox.innerHTML = pillarData.map((d, i) => `
+          <div class="pil-col" data-pi="${i}">
+            <div class="pil-val">${d.val > 0 ? '+' : ''}${d.val}°</div>
+            <div class="pil" style="height:0px"></div>
+            <div class="pil-lbl">${d.lbl}</div>
+          </div>
+        `).join('');
+        pilCols = [...pilsBox.querySelectorAll('.pil-col')];
+        pilBars = [...pilsBox.querySelectorAll('.pil')];
+        pilVals = [...pilsBox.querySelectorAll('.pil-val')];
+        pilCols.forEach((col, i) => {
+          col.addEventListener('pointerenter', () => { pHov = i; col.classList.add('hot'); });
+          col.addEventListener('pointerleave', () => { pHov = -1; col.classList.remove('hot'); });
+          col.addEventListener('click', () => {
+            haptic('light');
+            pilCols.forEach((c, idx) => c.classList.toggle('hot', idx === i));
+          });
+        });
+      }
+      buildPillars();
+
+      // ===== 6. Интерактивное 72-рисковое кольцо (Конвертер ЦБ РУз) =====
+      const dial = $('dial'), manualInp = $('manualInp');
+      const CCY_CONF = {
+        USD: { flag: '🇺🇸', name: 'Доллар', maxDial: 1000, step: 10 },
+        CNY: { flag: '🇨🇳', name: 'Юань', maxDial: 5000, step: 50 },
+        KRW: { flag: '🇰🇷', name: 'Вона', maxDial: 100000, step: 1000 },
+        RUB: { flag: '🇷🇺', name: 'Рубль', maxDial: 10000, step: 100 }
+      };
+      let lock = 0.1, ddrag = false, dialSig = '', customAmount = 100, lastTickHaptic = -1;
+
+      const getRate = ccy => (appData && appData.rates && appData.rates[ccy]) ? parseFloat(appData.rates[ccy].rate) || 0 : 0;
+
+      function updateConverterUI(fromDial = false) {
+        const cfg = CCY_CONF[selectedCcy];
+        if (fromDial) {
+          customAmount = Math.max(cfg.step, Math.round((lock * cfg.maxDial) / cfg.step) * cfg.step);
+          manualInp.value = customAmount;
+        }
+        const rate = getRate(selectedCcy);
+        const totalUzs = customAmount * rate;
+        put($('dialCcyLbl'), 'textContent', selectedCcy);
+        put($('dv'), 'textContent', fmtRu(customAmount));
+        put($('rw'), 'textContent', rate ? `${fmtRu(Math.round(totalUzs))} сум` : '—');
+        put($('dialRate'), 'textContent', rate ? `${fmtRu(rate, 2)} сум` : '—');
+        put($('manualLbl'), 'textContent', `Точная сумма (${selectedCcy})`);
+      }
+
+      const dialAt = e => {
+        const [x, y] = localSvg(dial, e, 240, 240);
+        const a = Math.atan2(y - 120, x - 120) + Math.PI / 2;
+        lock = cl((((a / (Math.PI * 2)) % 1) + 1) % 1, 0.02, 1);
+        const tick = Math.round(lock * 24);
+        if (tick !== lastTickHaptic) { lastTickHaptic = tick; haptic('sel'); }
+        updateConverterUI(true);
+      };
+
+      dial.addEventListener('pointerdown', e => {
+        ddrag = true;
+        dial.setPointerCapture(e.pointerId);
+        dial.style.cursor = 'grabbing';
+        dialAt(e);
+      });
+      dial.addEventListener('pointermove', e => { if (ddrag) dialAt(e); });
+      const dUp = () => { ddrag = false; dial.style.cursor = ''; };
+      dial.addEventListener('pointerup', dUp);
+      dial.addEventListener('pointercancel', dUp);
+
+      manualInp.addEventListener('input', () => {
+        const val = parseFloat(manualInp.value);
+        customAmount = isNaN(val) || val < 0 ? 0 : val;
+        const cfg = CCY_CONF[selectedCcy];
+        lock = cl(customAmount / cfg.maxDial, 0.02, 1);
+        dialSig = '';
+        updateConverterUI(false);
+      });
+
+      function selectCcy(ccy) {
+        selectedCcy = ccy;
+        haptic('light');
+        const cfg = CCY_CONF[ccy];
+        customAmount = ccy === 'KRW' ? 10000 : (ccy === 'RUB' ? 1000 : 100);
+        lock = cl(customAmount / cfg.maxDial, 0.05, 0.95);
+        manualInp.value = customAmount;
+        document.querySelectorAll('#dialCcyPills .mini-ccy').forEach(b => b.classList.toggle('active', b.dataset.ccy === ccy));
+        document.querySelectorAll('.rate-tile').forEach(t => t.classList.toggle('active', t.dataset.ccy === ccy));
+        dialSig = '';
+        updateConverterUI(false);
+      }
+
+      document.querySelectorAll('#dialCcyPills .mini-ccy').forEach(btn => {
+        btn.addEventListener('click', () => selectCcy(btn.dataset.ccy));
+      });
+
+      function drawDial(v, lit) {
+        const sig = v.toFixed(3) + '|' + lit.toFixed(3) + '|' + ddrag;
+        if (sig === dialSig) return;
+        dialSig = sig;
+
+        const c = 120, n = 72;
+        let h = `<circle cx="${c}" cy="${c}" r="114" fill="none" stroke="rgba(255,255,255,.06)"/>`;
+        for (let i = 0; i < n; i++) {
+          const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+          const on = i < lit * n;
+          const r1 = on && i > lit * n - 4 ? 90 : 95, r2 = 107;
+          const col = on ? (i > lit * n - 6 ? '#f2f3f3' : '#46e0a4') : 'rgba(255,255,255,.12)';
+          h += `<line x1="${(c + Math.cos(a) * r1).toFixed(1)}" y1="${(c + Math.sin(a) * r1).toFixed(1)}" x2="${(c + Math.cos(a) * r2).toFixed(1)}" y2="${(c + Math.sin(a) * r2).toFixed(1)}" stroke="${col}" stroke-width="${on ? 3 : 2}" stroke-linecap="round" opacity="${v}"/>`;
+        }
+        const a = -Math.PI / 2 + lit * Math.PI * 2;
+        const mx = c + Math.cos(a) * 114, my = c + Math.sin(a) * 114;
+        h += `
+          <defs>
+            <radialGradient id="dialCore" cx=".38" cy=".3" r=".8">
+              <stop offset="0" stop-color="#2a2d2d"/>
+              <stop offset=".6" stop-color="#121414"/>
+              <stop offset="1" stop-color="#0a0b0b"/>
+            </radialGradient>
+          </defs>
+          <circle cx="${c}" cy="${c}" r="76" fill="url(#dialCore)" stroke="rgba(255,255,255,.1)" opacity="${v}"/>
+          <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${ddrag ? 16 : 12}" fill="rgba(70,224,164,.24)" opacity="${v}"/>
+          <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6" fill="#f2f3f3" opacity="${v}"/>
+        `;
+        dial.innerHTML = h;
+      }
+
+      // ===== 7. Анимированные потоки валют (Best Route) =====
+      const RN = [
+        [28, 100, 'ЦБ', true],
+        [192, 28, 'USD', false],
+        [192, 76, 'CNY', false],
+        [192, 124, 'KRW', false],
+        [192, 172, 'RUB', false],
+        [356, 100, 'UZS', true]
+      ];
+      const rpaths = [];
+      [1, 2, 3, 4].forEach(j => {
+        const a = RN[0], b = RN[j], o = RN[5];
+        rpaths.push(
+          `M${a[0]},${a[1]}C${a[0] + 75},${a[1]} ${b[0] - 75},${b[1]} ${b[0]},${b[1]}`,
+          `M${b[0]},${b[1]}C${b[0] + 75},${b[1]} ${o[0] - 75},${o[1]} ${o[0]},${o[1]}`
+        );
+      });
+
+      const routeSvg = $('route');
+      routeSvg.innerHTML =
+        rpaths.map(d => `<path d="${d}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>`).join('') +
+        rpaths.map(d => `<path d="${d}" fill="none" stroke="#46e0a4" stroke-width="2" stroke-linecap="round"/>`).join('') +
+        Array.from({ length: 16 }, () => '<circle r="2.8" fill="#e9fff5"/>').join('');
+
+      const rpE = [...routeSvg.children].slice(0, 8);
+      const rhE = [...routeSvg.children].slice(8, 16);
+      const puE = [...routeSvg.children].slice(16);
+      const plen = rpE.map(e => e.getTotalLength());
+
+      $('rnodes').innerHTML = RN.map(n => `
+        <div class="node ${n[3] ? 'solid' : ''}" style="left:${(n[0] / 384) * 100}%;top:${(n[1] / 200) * 100}%">${n[2]}</div>
+      `).join('');
+      const rnE = [...$('rnodes').children];
+
+      const cF = $('cF');
+      let focT = 0, foc = 0;
+      cF.addEventListener('pointerenter', () => focT = 1);
+      cF.addEventListener('pointerleave', () => focT = 0);
+      cF.addEventListener('pointerdown', () => focT = 1);
+      cF.addEventListener('pointerup', () => setTimeout(() => { focT = 0; }, 500));
+
+      // ===== 8. Копирование факта =====
+      $('copyBtn').addEventListener('click', () => {
+        if (!appData || !appData.fact) return;
+        haptic('light');
+        if (navigator.clipboard) navigator.clipboard.writeText(appData.fact).catch(() => {});
+        const btn = $('copyBtn');
+        btn.textContent = '✓ Скопировано';
+        setTimeout(() => btn.textContent = 'Скопировать', 1700);
+      });
+
+      // ===== 9. Загрузка и разбор data.json =====
+      function parsePeriodStr(str = '') {
+        const i = str.indexOf(',');
+        if (i === -1) return { temp: str, desc: '' };
+        return { temp: str.slice(0, i).trim(), desc: str.slice(i + 1).trim() };
+      }
+
+      function resample(arr, targetLen = 18) {
+        if (!arr || !arr.length) return Array(targetLen).fill(0);
+        if (arr.length === 1) return Array(targetLen).fill(arr[0]);
+        return Array.from({ length: targetLen }, (_, i) => {
+          const pos = (i / (targetLen - 1)) * (arr.length - 1);
+          const lo = Math.floor(pos), hi = Math.min(arr.length - 1, lo + 1);
+          return lerp(arr[lo], arr[hi], pos - lo);
+        });
+      }
+
+      function normalize(arr, fixedMin = null, fixedMax = null) {
+        const mn = fixedMin !== null ? fixedMin : Math.min(...arr);
+        const mx = fixedMax !== null ? fixedMax : Math.max(...arr);
+        const span = Math.max(1, mx - mn);
+        return arr.map(v => cl(0.12 + ((v - mn) / span) * 0.78, 0.05, 0.96));
+      }
+
+      function buildSynthetic24h(w) {
+        const mn = w.min ?? 8, mx = w.max ?? 18, cur = w.current ?? ((mn + mx) / 2);
+        return Array.from({ length: 24 }, (_, h) => {
+          const wave = -Math.cos(((h - 5) / 24) * Math.PI * 2); // мин в 05:00, макс в 17:00
+          const base = mn + ((wave + 1) / 2) * (mx - mn);
+          return Math.round(lerp(base, cur, 0.15) * 10) / 10;
+        });
+      }
+
+      function applyData(data) {
+        appData = data;
+        $('timePill').textContent = data.updated_time || '--:--';
+        $('dateLbl').textContent = data.day_title || data.day_str || 'Сводка дня';
+
+        // Погода
+        const w = data.weather;
+        if (w) {
+          targetTemp = Number(w.current) || 0;
+          $('heroStatus').textContent = w.status || '—';
+          $('hsRange').textContent = `${w.min > 0 ? '+' : ''}${w.min}° / ${w.max > 0 ? '+' : ''}${w.max}°`;
+
+          const temps24 = (Array.isArray(w.hourly_temp) && w.hourly_temp.length >= 24)
+            ? w.hourly_temp
+            : buildSynthetic24h(w);
+          const precip24 = (Array.isArray(w.hourly_precip) && w.hourly_precip.length >= 24)
+            ? w.hourly_precip
+            : Array(24).fill(0);
+
+          const fullRaw = resample(temps24, 18);
+          const fullHours = Array.from({ length: 18 }, (_, i) => `${String(Math.round((i / 17) * 23)).padStart(2, '0')}:00`);
+
+          const mornSlice = temps24.slice(6, 13);
+          const mornRaw = resample(mornSlice, 18);
+          const mornHours = Array.from({ length: 18 }, (_, i) => `${String(Math.round(6 + (i / 17) * 6)).padStart(2, '0')}:00`);
+
+          const eveSlice = temps24.slice(16, 24);
+          const eveRaw = resample(eveSlice, 18);
+          const eveHours = Array.from({ length: 18 }, (_, i) => `${String(Math.round(16 + (i / 17) * 7)).padStart(2, '0')}:00`);
+
+          const precRaw = resample(precip24, 18);
+          const fmtT = v => `${v > 0 ? '+' : ''}${Math.round(v)}°`;
+
+          CHART_MODES = [
+            {
+              sub: `От ${fmtT(w.min)} до ${fmtT(w.max)} · веди пальцем`,
+              unit: '°C',
+              hours: fullHours,
+              raw: fullRaw,
+              norm: normalize(fullRaw),
+              calls: [[5, 'Утро', fmtT(temps24[8])], [10, 'День', fmtT(temps24[14])], [15, 'Вечер', fmtT(temps24[20])]]
+            },
+            {
+              sub: 'Утро · 06:00 – 12:00',
+              unit: '°C',
+              hours: mornHours,
+              raw: mornRaw,
+              norm: normalize(mornRaw, Math.min(...temps24) - 1, Math.max(...temps24) + 1),
+              calls: [[2, '06:00', fmtT(temps24[6])], [9, '09:00', fmtT(temps24[9])], [15, '11:00', fmtT(temps24[11])]]
+            },
+            {
+              sub: 'Вечер · 16:00 – 23:00',
+              unit: '°C',
+              hours: eveHours,
+              raw: eveRaw,
+              norm: normalize(eveRaw, Math.min(...temps24) - 1, Math.max(...temps24) + 1),
+              calls: [[3, '17:00', fmtT(temps24[17])], [9, '20:00', fmtT(temps24[20])], [15, '22:00', fmtT(temps24[22])]]
+            },
+            {
+              sub: 'Вероятность осадков · %',
+              unit: '%',
+              hours: fullHours,
+              raw: precRaw,
+              norm: normalize(precRaw, 0, 100),
+              calls: [[5, 'Утро', `${Math.round(precip24[8])}%`], [10, 'День', `${Math.round(precip24[14])}%`], [15, 'Вечер', `${Math.round(precip24[20])}%`]]
+            }
+          ];
+          ptsFrom = CHART_MODES[per].norm.slice();
+          lastCallPer = -1;
+          chartSig = '';
+
+          // Карточки Утро / День / Вечер под графиком
+          const mP = parsePeriodStr(w.morning), dP = parsePeriodStr(w.day), eP = parsePeriodStr(w.evening);
+          $('periodStrip').innerHTML = [
+            { t: '🌅 Утро', ...mP },
+            { t: '☀️ День', ...dP },
+            { t: '🌙 Вечер', ...eP }
+          ].map(item => `
+            <div class="period-mini">
+              <div class="period-mini-t">${item.t}</div>
+              <div class="period-mini-v">${item.temp}</div>
+              <div class="period-mini-d">${item.desc}</div>
+            </div>
+          `).join('');
+
+          // 6 светящихся столбов
+          const keyHours = [6, 9, 12, 15, 18, 21];
+          const vals = keyHours.map(h => Math.round(temps24[h]));
+          const mnP = Math.min(...vals) - 2, mxP = Math.max(...vals) + 1;
+          pillarData = keyHours.map((h, idx) => ({
+            lbl: `${String(h).padStart(2, '0')}ч`,
+            val: vals[idx],
+            h: cl(0.28 + ((vals[idx] - mnP) / Math.max(1, mxP - mnP)) * 0.68, 0.25, 0.96)
+          }));
+          buildPillars();
+        }
+
+        // Воздух AQI
+        const airStr = data.air || '—';
+        const mNum = airStr.match(/(\d+)/);
+        targetAqi = mNum ? parseInt(mNum[1], 10) : 0;
+        const mStatus = airStr.match(/\((.+)\)/);
+        const cleanStatus = mStatus ? mStatus[1] : airStr;
+        $('hsAqi').textContent = mNum ? `${targetAqi} AQI` : '—';
+        $('aqiStatusTxt').textContent = cleanStatus;
+        $('gnAqi').textContent = mNum ? `${targetAqi} AQI` : '—';
+
+        // Валюты ЦБ
+        const rates = data.rates;
+        $('rsub').textContent = `ЦБ РУз ${data.rates_date || ''} · 4 валюты`;
+        if (rates) {
+          if (rates.USD) {
+            targetUsd = parseFloat(rates.USD.rate) || 0;
+          }
+          const codes = ['USD', 'CNY', 'KRW', 'RUB'];
+          $('ratesGrid').innerHTML = codes.map(code => {
+            const it = rates[code] || {};
+            const meta = CCY_CONF[code];
+            const dNum = parseFloat(it.diff);
+            const cls = !it.diff || isNaN(dNum) || dNum === 0 ? 'diff-flat' : (dNum > 0 ? 'diff-up' : 'diff-down');
+            const dTxt = !it.diff || isNaN(dNum) || dNum === 0 ? '0.00' : (dNum > 0 ? `+${String(it.diff).replace('+', '')}` : it.diff);
+            return `
+              <div class="rate-tile ${code === selectedCcy ? 'active' : ''}" data-ccy="${code}">
+                <div class="rt-top">
+                  <span>${meta.flag} ${code}</span>
+                  <span class="diff-badge ${cls}">${dTxt}</span>
+                </div>
+                <div class="rt-val">${it.rate ? fmtRu(parseFloat(it.rate), 2) : 'N/A'} <span style="font-size:11px;color:var(--mut)">сум</span></div>
+              </div>
+            `;
+          }).join('');
+
+          document.querySelectorAll('.rate-tile').forEach(tile => {
+            tile.addEventListener('click', () => selectCcy(tile.dataset.ccy));
+          });
+          updateConverterUI(false);
+        }
+
+        // Факт
+        $('factText').textContent = data.fact || 'Факт временно недоступен';
+        tA = now(); // запускаем каскадную сборку с новыми данными!
+      }
+
+      // ===== 10. Главный 60fps цикл анимации Halo =====
+      let last = now(), flow = 0;
+
+      function frame() {
+        const tn = now(), dt = Math.min(0.05, tn - last);
+        last = tn;
+        const t = reduce ? 9 : Math.max(0, tn - tA);
+
+        foc += (focT - foc) * (1 - Math.exp(-dt * 6));
+        if (!gdrag) {
+          rotV += (0.38 - rotV) * (1 - Math.exp(-dt * 1.5));
+          if (!reduce) rot += rotV * dt;
+        }
+        flow += dt * (0.34 + foc * 0.55);
+
+        // Дрейф облаков свечения (mist)
+        if (!reduce) {
+          $('m1').style.transform = `translate(${Math.sin(tn * 0.4) * 36}px, ${Math.cos(tn * 0.3) * 28}px)`;
+          $('m2').style.transform = `translate(${Math.cos(tn * 0.35) * 40}px, ${Math.sin(tn * 0.45) * 28}px)`;
+          $('mA').style.transform = `translate(${Math.sin(tn * 0.5) * 42}px, ${Math.cos(tn * 0.4) * 16}px)`;
+        }
+
+        // Плавная белая капсула навигации
+        const nv = lerp(navFrom, nav, eio(seg(tn, tNav, tNav + 0.42)));
+        const navW = (navBox.clientWidth - 8) / 4;
+        if (navW > 0) {
+          navOn.style.width = `${navW}px`;
+          navOn.style.transform = `translateX(${nv * navW}px)`;
+          navBtns.forEach((b, i) => b.style.color = Math.round(nv) === i ? '#070808' : '');
+        }
+
+        // Плавная зелёная капсула графика
+        const pk = mk();
+        const tab = lerp(perFrom, per, pk);
+        const perW = (perBox.clientWidth - 6) / 4;
+        if (perW > 0) {
+          perOn.style.width = `${perW}px`;
+          perOn.style.transform = `translateX(${tab * perW}px)`;
+          perBtns.forEach((b, i) => b.style.color = Math.round(tab) === i ? '#f2f3f3' : '');
+        }
+        put($('perfSub'), 'textContent', CHART_MODES[per].sub);
+
+        // Набегание цифр в шапке
+        const intro = eo(seg(t, 0.15, 1.45));
+        if (appData && appData.weather) {
+          const curT = Math.round(targetTemp * intro);
+          put($('heroTemp'), 'textContent', `${curT > 0 ? '+' : ''}${curT}°C`);
+        }
+        if (targetUsd > 0) {
+          put($('hsUsd'), 'textContent', fmtRu(Math.round(targetUsd * intro)));
+        }
+
+        // Каскадное появление карточек с blur -> sharp
+        allCards.forEach((el, i) => {
+          if (el.classList.contains('hidden-tab')) return;
+          const v = eo(seg(t, 0.08 + i * 0.1, 0.85 + i * 0.1));
+          setCardAnim(el, v, (1 - v) * 32, (1 - v) * 7, 0.97 + v * 0.03);
+        });
+
+        // Подсветка карточки маршрутов при нажатии/наведении
+        cF.style.boxShadow = `inset 0 0 0 1px rgba(70,224,164,${0.075 + 0.42 * foc}), inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 ${54 * foc}px rgba(70,224,164,.12)`;
+
+        // График
+        if (!$('cA').classList.contains('hidden-tab')) {
+          drawChart(curPts(), eio(seg(t, 0.25, 1.75)));
+        }
+
+        // 3D Глобус + орбиты + 12 полосок AQI
+        if (!$('cC').classList.contains('hidden-tab')) {
+          const gv = eo(seg(t, 0.3, 1.5));
+          drawGlobe(gv);
+          put($('hp'), 'textContent', String(Math.round(targetAqi * eo(seg(t, 0.35, 1.6)))));
+
+          // Чем ниже AQI, тем больше зелёных полосок чистоты
+          const cleanCount = targetAqi <= 50 ? 12 : targetAqi <= 100 ? 9 : targetAqi <= 150 ? 6 : 3;
+          upEls.forEach((e, i) => {
+            const v = eo(seg(t, 0.5 + i * 0.04, 0.95 + i * 0.04));
+            e.style.opacity = v;
+            e.style.background = i < cleanCount ? 'rgba(70,224,164,.78)' : 'rgba(242,243,243,.22)';
+            e.style.transform = `scaleY(${0.3 + 0.7 * v})`;
+          });
+
+          const ox = 98, oy = 98, rx = 86, ry = 28, tl = -0.35;
+          let orb = `<ellipse cx="${ox}" cy="${oy}" rx="${rx}" ry="${ry}" fill="none" stroke="rgba(255,255,255,.18)" transform="rotate(${tl * 57.3} ${ox} ${oy})" opacity="${gv}"/>`;
+          [rot * 1.5, rot * 1.5 + Math.PI].forEach((a, k) => {
+            const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+            const X = ox + x * Math.cos(tl) - y * Math.sin(tl);
+            const Y = oy + x * Math.sin(tl) + y * Math.cos(tl);
+            const front = Math.sin(a) > 0;
+            orb += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${front ? 4.5 : 2.6}" fill="${front ? '#46e0a4' : 'rgba(255,255,255,.4)'}" opacity="${gv}"/>`;
+            const badge = gn[k];
+            badge.style.left = `${(X / 196) * 100}%`;
+            badge.style.top = `${((Y - 8) / 196) * 100}%`;
+            badge.style.opacity = gv * (front ? 1 : 0.32);
+            badge.style.zIndex = front ? 3 : 0;
+          });
+          put($('orbit'), 'innerHTML', orb);
+        }
+
+        // Светящиеся столбы
+        if (!$('cD').classList.contains('hidden-tab')) {
+          pilBars.forEach((bar, i) => {
+            const v = eo(seg(t, 0.4 + i * 0.07, 1.3 + i * 0.07));
+            const hPx = pillarData[i].h * 145 * v;
+            bar.style.height = `${hPx.toFixed(1)}px`;
+            if (pilVals[i]) pilVals[i].style.opacity = v;
+          });
+        }
+
+        // 72-рисковое кольцо конвертера
+        if (!$('cE').classList.contains('hidden-tab')) {
+          const dv = eo(seg(t, 0.45, 1.55));
+          drawDial(dv, lock * dv);
+        }
+
+        // Маршруты валют и бегущие импульсы
+        if (!$('cF').classList.contains('hidden-tab')) {
+          const rv = eo(seg(t, 0.5, 1.7));
+          rhE.forEach((e, i) => {
+            const ln = plen[i];
+            e.style.strokeDasharray = ln;
+            e.style.strokeDashoffset = ln * (1 - cl(rv * 2 - (i % 2)));
+            e.style.opacity = 0.34 + 0.66 * foc;
+          });
+          puE.forEach((el, k) => {
+            const pi = k % 8;
+            const ph = (flow + k * 0.29) % 1;
+            const pt = rpE[pi].getPointAtLength(plen[pi] * ph);
+            el.setAttribute('cx', pt.x.toFixed(1));
+            el.setAttribute('cy', pt.y.toFixed(1));
+            el.setAttribute('opacity', (rv * (0.35 + 0.65 * Math.sin(ph * Math.PI)) * (k < 8 || foc > 0.1 ? 1 : 0)).toFixed(2));
+          });
+          rnE.forEach((e, i) => {
+            const v = eo(seg(t, 0.55 + i * 0.07, 1.25 + i * 0.07));
+            e.style.opacity = v;
+            e.style.transform = `translate(-50%, -50%) scale(${(0.65 + 0.35 * v) * (1 + foc * 0.07)})`;
+          });
+        }
+
+        if (!document.hidden) requestAnimationFrame(frame);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { last = now(); requestAnimationFrame(frame); }
+      });
+
+      // Загрузка data.json
+      async function boot() {
+        requestAnimationFrame(frame);
+        try {
+          const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          applyData(data);
+        } catch (err) {
+          console.error(err);
+          $('dateLbl').textContent = 'Нет данных';
+          $('factText').textContent = 'Запусти GitHub Actions, чтобы обновить data.json.';
+        }
+      }
+
+      boot();
+    })();
   </script>
 </body>
 </html>
