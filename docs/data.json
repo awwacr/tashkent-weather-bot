@@ -1,41 +1,41 @@
 {
-  "day_str": "понедельник, 7 декабря",
-  "day_title": "Понедельник, 7 декабря",
+  "day_str": "вторник, 8 декабря",
+  "day_title": "Вторник, 8 декабря",
   "updated_time": "06:59",
   "weather": {
     "source": "MET Norway (Yr.no)",
-    "current": -2,
-    "status": "переменная облачность ⛅",
-    "max": 6,
+    "current": -4,
+    "status": "малооблачно 🌤",
+    "max": 3,
     "min": -5,
-    "morning": "-2°...+1°C, пасмурно ☁️",
-    "day": "+2°...+6°C, ясно ☀️",
-    "evening": "-5°...0°C, ясно ☀️",
+    "morning": "-4°...+1°C, ясно ☀️",
+    "day": "+1°...+3°C, пасмурно ☁️",
+    "evening": "-1°...0°C, пасмурно ☁️",
     "hourly_temp": [
-      -0.5,
-      -1.7,
-      -2.7,
-      -3.2,
-      -3.5,
-      -3.6,
-      -2.4,
-      -2.2,
-      -2.3,
-      -1.4,
-      -0.1,
+      -4.7,
+      -4.9,
+      -5.0,
+      -4.7,
+      -4.2,
+      -3.9,
+      -3.7,
+      -3.9,
+      -3.9,
+      -2.0,
+      0.2,
       1.4,
-      2.7,
-      4.0,
-      5.2,
-      5.6,
-      4.3,
-      1.6,
+      2.3,
+      2.9,
+      3.1,
+      3.0,
+      1.9,
+      0.8,
+      0.0,
       0.1,
-      -1.6,
-      -3.0,
-      -3.5,
-      -4.0,
-      -4.7
+      0.4,
+      0.3,
+      -0.4,
+      -0.6
     ],
     "hourly_precip": [
       0,
@@ -64,29 +64,29 @@
       0
     ]
   },
-  "air": "115 AQI (🟠 Вредно для уязвимых)",
+  "air": "116 AQI (🟠 Вредно для уязвимых)",
   "rates": {
     "USD": {
-      "rate": "12084.47",
-      "diff": "27.44"
+      "rate": "12101.96",
+      "diff": "17.49"
     },
     "EUR": {
-      "rate": "13059.69",
-      "diff": "-0.48"
+      "rate": "13153.62",
+      "diff": "93.93"
     },
     "RUB": {
-      "rate": "145.55",
-      "diff": "-0.21"
+      "rate": "145.69",
+      "diff": "0.14"
     },
     "CNY": {
-      "rate": "1811.60",
-      "diff": "0.85"
+      "rate": "1815.72",
+      "diff": "4.12"
     },
     "KRW": {
-      "rate": "9.15",
-      "diff": "0.03"
+      "rate": "9.22",
+      "diff": "0.07"
     }
   },
-  "rates_date": "на 05.12.2026",
-  "fact": "Did you know that leading female racing drivers have included Michèle Mouton in rallying, Shirley Muldowney in drag racing, and Susanna Raganelli in karting?"
+  "rates_date": "на 08.12.2026",
+  "fact": "Did you know that Anthony Marlowe was a boxer before becoming an operatic tenor and film actor?"
 }
