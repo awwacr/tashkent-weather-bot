@@ -1,41 +1,41 @@
 {
-  "day_str": "среду, 23 декабря",
-  "day_title": "Среда, 23 декабря",
+  "day_str": "четверг, 24 декабря",
+  "day_title": "Четверг, 24 декабря",
   "updated_time": "06:59",
   "weather": {
     "source": "MET Norway (Yr.no)",
     "current": -10,
     "status": "ясно ☀️",
     "max": -1,
-    "min": -10,
-    "morning": "-10°...-3°C, ясно ☀️",
-    "day": "-3°...-1°C, ясно ☀️",
-    "evening": "-7°...-4°C, ясно ☀️",
+    "min": -11,
+    "morning": "-11°...-3°C, ясно ☀️",
+    "day": "-4°...-1°C, ясно ☀️",
+    "evening": "-8°...-5°C, ясно ☀️",
     "hourly_temp": [
-      -8.0,
-      -8.3,
-      -8.6,
-      -8.9,
-      -9.1,
+      -8.5,
+      -9.2,
+      -9.8,
+      -10.1,
+      -10.4,
+      -10.6,
+      -10.3,
+      -10.7,
+      -11.1,
       -9.3,
-      -9.5,
-      -9.7,
-      -9.9,
-      -8.3,
-      -5.6,
-      -3.4,
-      -2.1,
-      -1.2,
-      -0.7,
-      -0.7,
-      -1.3,
-      -3.3,
-      -4.2,
-      -4.8,
       -5.2,
-      -5.7,
+      -2.9,
+      -1.6,
+      -1.0,
+      -0.7,
+      -0.9,
+      -1.8,
+      -3.7,
+      -4.6,
+      -5.2,
+      -5.8,
       -6.4,
-      -7.0
+      -7.1,
+      -7.7
     ],
     "hourly_precip": [
       0,
@@ -64,29 +64,29 @@
       0
     ]
   },
-  "air": "98 AQI (🟡 Средне)",
+  "air": "133 AQI (🟠 Вредно для уязвимых)",
   "rates": {
     "USD": {
-      "rate": "12058.04",
-      "diff": "-13.1"
+      "rate": "12064.88",
+      "diff": "6.84"
     },
     "EUR": {
-      "rate": "12900.90",
-      "diff": "-22.46"
+      "rate": "12886.50",
+      "diff": "-14.4"
     },
     "RUB": {
-      "rate": "146.08",
-      "diff": "0.69"
+      "rate": "145.87",
+      "diff": "-0.21"
     },
     "CNY": {
-      "rate": "1798.28",
-      "diff": "-2.2"
+      "rate": "1799.95",
+      "diff": "1.67"
     },
     "KRW": {
       "rate": "9.01",
-      "diff": "-0.05"
+      "diff": "0"
     }
   },
-  "rates_date": "на 23.12.2026",
-  "fact": "Did you know that Allie Phillips ran for the Tennessee state house after having to travel out-of-state for an abortion and facing potential sepsis?"
+  "rates_date": "на 24.12.2026",
+  "fact": "Did you know that the 1987 anime Ladius has been called a combination of Gundam and Indiana Jones?"
 }
